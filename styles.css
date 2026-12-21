@@ -536,6 +536,67 @@ label {
   margin-top: 10px;
 }
 
+.cta-pack-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: linear-gradient(135deg, #0e1b33 0%, #0d6e59 100%);
+  border-color: #0d6e59;
+  color: #f8fafc;
+}
+
+.cta-pack-copy {
+  flex: 1 1 320px;
+}
+
+.cta-pack-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(94, 234, 212, 0.2);
+  color: #5eead4;
+  font-size: 0.74rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.cta-pack-card h2 {
+  color: #ffffff;
+  font-size: 1.05rem;
+}
+
+.cta-pack-desc {
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+  color: #e2e8f0;
+  line-height: 1.55;
+}
+
+.cta-pack-card .hint {
+  color: #cbd5e1;
+}
+
+.btn-pack-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: #f97316;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(249, 115, 22, 0.35);
+}
+
+.btn-pack-cta:hover {
+  filter: brightness(0.95);
+}
+
 .cta-strip {
   display: flex;
   justify-content: space-between;
