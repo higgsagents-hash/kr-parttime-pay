@@ -1,0 +1,60 @@
+{
+  "updatedAt": "2026-12-21",
+  "years": {
+    "2026": {
+      "label": "2026년",
+      "minWageHourly": 10320,
+      "minWageMonthly209": 2156880,
+      "minWageNotice": "고용노동부고시 제2025-47호",
+      "pensionTotalRate": 0.095,
+      "pensionWorkerRate": 0.0475,
+      "pensionEmployerRate": 0.0475,
+      "pensionFloor": 410000,
+      "pensionCap": 6590000,
+      "pensionCapNote": "2026.7.1~2027.6.30 기준소득월액 41만~659만원",
+      "healthTotalRate": 0.0719,
+      "healthWorkerRate": 0.03595,
+      "healthEmployerRate": 0.03595,
+      "ltcOfHealthRate": 0.1314,
+      "eiTotalRate": 0.018,
+      "eiWorkerRate": 0.009,
+      "eiEmployerRate": 0.009,
+      "eiStatus": "확정"
+    },
+    "2027": {
+      "label": "2027년",
+      "minWageHourly": 10700,
+      "minWageMonthly209": 2236300,
+      "minWageNotice": "고용노동부고시 제2026-60호 (2026.08.05)",
+      "pensionTotalRate": 0.10,
+      "pensionWorkerRate": 0.05,
+      "pensionEmployerRate": 0.05,
+      "pensionFloor": 410000,
+      "pensionCap": 6590000,
+      "pensionCapNote": "2026.7.1~2027.6.30 기준소득월액 적용(2027.7 정기조정 예정)",
+      "healthTotalRate": 0.0719,
+      "healthWorkerRate": 0.03595,
+      "healthEmployerRate": 0.03595,
+      "ltcOfHealthRate": 0.1390,
+      "eiTotalRate": 0.018,
+      "eiWorkerRate": 0.009,
+      "eiEmployerRate": 0.009,
+      "eiProposedTotalRate": 0.02,
+      "eiProposedWorkerRate": 0.01,
+      "eiProposedEmployerRate": 0.01,
+      "eiStatus": "현행 1.8% 기본 / 정부안 2.0% 토글"
+    }
+  },
+  "defaults": {
+    "eiStabilizationOptions": [
+      { "label": "150인 미만 (0.25%)", "rate": 0.0025 },
+      { "label": "150인 이상 우선지원 (0.45%)", "rate": 0.0045 },
+      { "label": "150인~1,000인 미만 (0.65%)", "rate": 0.0065 },
+      { "label": "1,000인 이상·국가/지자체 (0.85%)", "rate": 0.0085 }
+    ],
+    "industrialRate": 0.007,
+    "mealTaxFreeMax": 200000,
+    "freelanceTaxRate": 0.033
+  },
+  "disclaimer": "본 계산기는 고용노동부·보건복지부 공식 고시 요율을 바탕으로 한 참고용 시뮬레이션입니다. 실제 4대보험 고지액(보수월액 신고 기준·원단위 절사·일할 계산), 업종별 산재보험 요율, 근로소득 간이세액(부양가족 수) 및 취업규칙/가산수당(연장·야간·휴일)은 관할 공단·국세청 홈택스·노무사 기준을 확인해 주세요."
+}

@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026·2027 최저임금 · 주휴수당 · 4대보험 알바 인건비 계산기</title>
+  <meta name="description" content="2027년 최저임금 10,700원(월 2,236,300원)과 4대보험 인상(국민연금 10%, 장기요양 13.90%)을 2026년(10,320원)과 한눈에 비교하세요. 주휴수당 자동 판별, 근로자 실수령액 vs 사장님 총인건비, 3.3% 비교, 인쇄용 간이 급여명세서와 엑셀 CSV까지 무료입니다.">
+  <meta property="og:title" content="2026·2027 최저임금 · 주휴수당 · 4대보험 알바 인건비 계산기">
+  <meta property="og:description" content="2027년 1월 시행 최저임금·4대보험 인상 전후 비교! 주휴수당 자동 계산, 사장님 총부담금, 인쇄용 급여명세서까지 한 번에.">
+  <meta property="og:url" content="https://studyroom.im/pay">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://studyroom.im/pay">
+  <link rel="stylesheet" href="/pay/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "2026·2027 최저임금·주휴수당·4대보험 알바 인건비 계산기",
+        "url": "https://studyroom.im/pay",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "ko",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "KRW"
+        },
+        "description": "고용노동부·보건복지부 공식 고시 기준 2026년과 2027년 최저임금, 주휴수당, 4대보험(국민연금·건강보험·장기요양·고용보험·산재보험), 3.3% 원천징수 비교 계산기"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "2027년 최저임금 시급과 월급은 얼마인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "고용노동부고시 제2026-60호에 따라 2027년 최저임금은 시급 10,700원(2026년 10,320원 대비 380원, 3.7% 인상)입니다. 1일 8시간 기준 일급 85,600원, 주 40시간·월 209시간(유급 주휴 포함) 기준 월 환산액은 2,236,300원입니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "주휴수당은 어떤 조건에서 발생하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "1주 소정근로시간이 15시간 이상이고, 그 주에 약속된 소정근로일을 개근하면 발생합니다. 단시간 근로자 주휴시간은 (주 소정근로시간 ÷ 40) × 8시간으로 비례 계산하며, 최대 8시간까지만 인정됩니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "2027년 4대보험 요율은 무엇이 바뀌나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "국민연금 전체 보험료율이 9.5%에서 10.0%(근로자·사업주 각 5.0%)로 인상되고, 장기요양보험료율은 건강보험료의 13.14%에서 13.90%(소득 대비 0.9994%)로 인상됩니다. 건강보험료율은 7.19%(각 3.595%)로 동결되었습니다. 고용보험 실업급여는 현행 1.8%(각 0.9%)이며 정부안 2.0% 토글로 미리 비교할 수 있습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "주 15시간 미만 초단시간 알바도 4대보험에 가입해야 하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "주 15시간 미만(월 60시간 미만) 초단시간 근로자는 기본적으로 국민연금·건강보험 가입 대상에서 제외됩니다. 다만 산재보험은 전 근로자 의무 가입이며, 고용보험은 3개월 이상 계속 근무할 경우 가입 대상이 됩니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "알바에게 3.3% 사업소득 원천징수를 적용해도 되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "출퇴근 시간이 정해져 있고 매장·사업주의 지휘·감독을 받는 일반 아르바이트는 실질적으로 근로자이므로 3.3% 적용 시 향후 4대보험 소급 부과나 과태료·퇴직금 분쟁 위험이 있습니다. 독립적 용역·프리랜서 계약일 때만 3.3%를 적용하세요."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "입력한 급여나 직원 이름이 외부 서버로 전송되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "아니요. 모든 계산과 직원 목록 저장은 사용자의 브라우저 내부(localStorage)에서만 처리되며 외부 서버로 전송·수집되지 않습니다."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="container top-inner">
+      <div>
+        <h1>2026·2027 최저임금 · 주휴수당 · 4대보험 계산기</h1>
+        <p class="subtitle">알바 실수령액과 사장님 총인건비를 2026년·2027년 기준으로 한 번에 비교합니다</p>
+      </div>
+      <div class="top-badges">
+        <span class="badge">2027 최저시급 10,700원 반영</span>
+        <a href="/seller" class="btn-ghost">셀러 마진 계산기</a>
+        <a href="https://studyroom.im/" class="btn-ghost">홈으로</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="grid-main">
+      <!-- 입력 패널 -->
+      <div class="card input-card">
+        <div class="card-head">
+          <h2>1. 근무 · 급여 조건 입력</h2>
+          <div class="btn-group">
+            <button id="resetBtn" class="btn-ghost" type="button">초기화</button>
+            <button id="shareBtn" class="btn-secondary" type="button">링크 복사</button>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="staffName">직원/포지션명 (목록·명세서용)</label>
+            <input id="staffName" type="text" class="input" value="홀 서빙 알바" placeholder="예: 주말 카페 매니저">
+          </div>
+          <div class="field">
+            <label for="hourlyWage">적용 시급 (원)</label>
+            <input id="hourlyWage" type="number" class="input num-input" min="1000" step="10" value="10700">
+          </div>
+        </div>
+
+        <div class="quick-pills">
+          <button type="button" class="chip-btn" data-wage="10320">2026 최저 10,320원</button>
+          <button type="button" class="chip-btn" data-wage="10700">2027 최저 10,700원</button>
+          <button type="button" class="chip-btn" data-wage="12000">12,000원</button>
+          <button type="button" class="chip-btn" data-wage="15000">15,000원</button>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="dailyHours">1일 근무시간 (휴게 제외)</label>
+            <input id="dailyHours" type="number" class="input num-input" min="1" max="12" step="0.5" value="5">
+          </div>
+          <div class="field">
+            <label for="daysPerWeek">주 근무일수 (일)</label>
+            <input id="daysPerWeek" type="number" class="input num-input" min="1" max="7" step="1" value="5">
+          </div>
+        </div>
+
+        <div class="quick-pills">
+          <button type="button" class="chip-btn" data-preset="14">초단시간 (주 14h)</button>
+          <button type="button" class="chip-btn" data-preset="15">주 15h (주휴 시작)</button>
+          <button type="button" class="chip-btn" data-preset="25">주 25h</button>
+          <button type="button" class="chip-btn" data-preset="40">풀타임 (주 40h)</button>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="monthCalcMode">월 주수 환산 방식</label>
+            <select id="monthCalcMode" class="select">
+              <option value="avg">4.345주 올림 (고용노동부 209h 기준)</option>
+              <option value="4w">정확히 4주 기준 (단기 정산용)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="mealAllowance">비과세 식대·자가운전 (원/월)</label>
+            <input id="mealAllowance" type="number" class="input num-input" min="0" max="200000" step="10000" value="0">
+          </div>
+        </div>
+
+        <div class="divider"></div>
+        <h3>계약 · 공제 유형</h3>
+        <div class="segmented" role="group" aria-label="계약 유형">
+          <button type="button" class="seg-btn active" data-type="insurance4">4대보험</button>
+          <button type="button" class="seg-btn" data-type="freelance33">3.3% 원천징수</button>
+          <button type="button" class="seg-btn" data-type="none">공제 없음</button>
+        </div>
+
+        <div class="checks-col">
+          <label class="check-label">
+            <input id="includeWeeklyHoliday" type="checkbox" checked>
+            주휴수당 포함 (주 15시간 이상·개근 시 자동 적용)
+          </label>
+          <label class="check-label">
+            <input id="probation90" type="checkbox">
+            수습기간 90% 적용 (1년 이상 계약·단순노무 제외, 3개월 이내)
+          </label>
+          <label class="check-label">
+            <input id="includeEiProposal" type="checkbox">
+            2027 고용보험 정부안 미리보기 (실업급여 1.8% → 2.0%)
+          </label>
+          <label class="check-label">
+            <input id="includeIncomeTax" type="checkbox">
+            간이 소득세·지방소득세 참고 공제 (1인 가구 근사치)
+          </label>
+          <label class="check-label">
+            <input id="includeSeverance" type="checkbox">
+            사장님 총부담금에 퇴직금 월 적립액(1/12) 포함
+          </label>
+          <label class="check-label">
+            <input id="forceParttimeIns" type="checkbox">
+            주 15시간 미만이어도 국민연금·건강보험 강제 계산
+          </label>
+        </div>
+
+        <div class="divider"></div>
+        <h3>사업장 요율 설정 (사장님 부담분)</h3>
+        <div class="field-row">
+          <div class="field">
+            <label for="eiStabRate">고용안정·직능개발 요율</label>
+            <select id="eiStabRate" class="select"></select>
+          </div>
+          <div class="field">
+            <label for="industrialRate">산재보험 업종 요율 (%)</label>
+            <input id="industrialRate" type="number" class="input num-input" min="0" max="15" step="0.1" value="0.7">
+          </div>
+        </div>
+        <p class="hint">※ 일반 음식점·소매업 산재보험 예시 0.7%. 실제 사업장 요율은 근로복지공단 고용·산재보험 토탈서비스에서 확인 후 수정하세요.</p>
+
+        <div id="typeWarningBox" class="warning-box" hidden></div>
+      </div>
+
+      <!-- 결과 패널 -->
+      <div class="results-col">
+        <div id="diffBanner" class="diff-banner">
+          <div>
+            <div id="diffMain" class="diff-main">계산 중…</div>
+            <div id="diffSub" class="diff-sub"></div>
+          </div>
+          <div id="statusPills" class="status-pills"></div>
+        </div>
+
+        <div class="compare-grid">
+          <article class="card year-card card-2026">
+            <div class="channel-head">
+              <span class="channel-tag tag-2026">2026년 기준</span>
+              <span id="pill2026" class="pill">—</span>
+            </div>
+            <div class="big-row">
+              <span class="muted small">근로자 월 실수령액</span>
+              <strong id="net2026" class="big-num">0원</strong>
+            </div>
+            <div class="cost-strip">
+              <span>사장님 월 총인건비</span>
+              <strong id="cost2026">0원</strong>
+            </div>
+            <div id="breakdown2026" class="metric-list"></div>
+            <div class="bep-box">
+              <div><span>월 유급시간</span><strong id="hours2026">0시간</strong></div>
+              <div><span>주휴수당(주)</span><strong id="wh2026">0원</strong></div>
+              <div><span>실질 시급(사업주)</span><strong id="eff2026">0원</strong></div>
+            </div>
+          </article>
+
+          <article class="card year-card card-2027">
+            <div class="channel-head">
+              <span class="channel-tag tag-2027">2027년 기준 (신규)</span>
+              <span id="pill2027" class="pill">—</span>
+            </div>
+            <div class="big-row">
+              <span class="muted small">근로자 월 실수령액</span>
+              <strong id="net2027" class="big-num accent">0원</strong>
+            </div>
+            <div class="cost-strip">
+              <span>사장님 월 총인건비</span>
+              <strong id="cost2027">0원</strong>
+            </div>
+            <div id="breakdown2027" class="metric-list"></div>
+            <div class="bep-box">
+              <div><span>월 유급시간</span><strong id="hours2027">0시간</strong></div>
+              <div><span>주휴수당(주)</span><strong id="wh2027">0원</strong></div>
+              <div><span>실질 시급(사업주)</span><strong id="eff2027">0원</strong></div>
+            </div>
+          </article>
+        </div>
+
+        <!-- 간이 급여명세서 미리보기 (인쇄/PDF 저장) -->
+        <div class="card payslip-card">
+          <div class="card-head no-print">
+            <h2>2. 간이 급여명세서 미리보기 (2027년 기준)</h2>
+            <div class="btn-group">
+              <button id="payslipYearToggle" class="btn-ghost" type="button">2026년 보기</button>
+              <button id="printBtn" class="btn-secondary" type="button">인쇄 / PDF 저장</button>
+            </div>
+          </div>
+          <div id="payslipBox" class="payslip-box"></div>
+          <p class="hint no-print">※ 근로기준법상 임금명세서에는 임금 구성항목·계산방법·공제내역 기재가 의무입니다. 본 양식은 기본 항목 참고용입니다.</p>
+        </div>
+
+        <!-- 다중 직원 목록 -->
+        <div class="card staff-card">
+          <div class="card-head">
+            <h2>3. 매장 전체 알바 인건비 합산 (다중 직원)</h2>
+            <div class="btn-group">
+              <button id="addStaffBtn" class="btn-primary" type="button">+ 현재 직원 담기</button>
+              <button id="exportCsvBtn" class="btn-secondary" type="button">엑셀/구글시트 CSV</button>
+              <button id="clearStaffBtn" class="btn-ghost" type="button">비우기</button>
+            </div>
+          </div>
+          <p class="hint" style="margin-top:0;margin-bottom:10px">목록은 이 브라우저에만 저장되며 외부 서버로 전송되지 않습니다. 월 매장 총인건비가 2027년에 얼마나 늘어나는지 한눈에 계산할 수 있습니다.</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>직원/포지션</th>
+                  <th class="num">주 시간</th>
+                  <th class="num">시급</th>
+                  <th class="num">유형</th>
+                  <th class="num">2026 총비용</th>
+                  <th class="num">2027 총비용</th>
+                  <th class="num">월 증가액</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="staffTableBody"></tbody>
+            </table>
+          </div>
+          <div id="staffTotals" class="totals-strip"></div>
+        </div>
+
+        <!-- 상호 연계 / 준비 안내 -->
+        <div class="card cta-strip">
+          <div>
+            <span class="cta-badge">함께 쓰면 좋은 무료 도구</span>
+            <h2>온라인 셀러라면 마진·수수료도 같이 확인하세요</h2>
+            <p class="cta-desc">인건비를 반영한 순이익이 궁금하다면 스마트스토어·쿠팡 로켓그로스 마진 계산기(무료)와 엑셀 통합 관리표(크티)를 확인해 보세요.</p>
+          </div>
+          <div class="btn-group">
+            <a href="/seller" class="btn-primary">셀러 마진 계산기 →</a>
+            <a href="https://ctee.kr/item/store/132170" target="_blank" rel="noopener noreferrer" class="btn-ghost">셀러 마진관리표(크티)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEO & 정보성 가이드 영역 -->
+    <section class="guide-section">
+      <div class="card">
+        <h2>2026년 vs 2027년 최저임금 · 4대보험 요율 한눈에 비교</h2>
+        <p class="hint" style="margin-top:4px;margin-bottom:10px">고용노동부·보건복지부 공식 고시 기준(비과세 제외 월 보수액 적용, 노사 각 절반 부담 항목 표시)</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>항목</th>
+                <th class="num">2026년 기준</th>
+                <th class="num">2027년 기준</th>
+                <th>변동 · 비고</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>최저시급</td>
+                <td class="num">10,320원</td>
+                <td class="num"><strong>10,700원</strong></td>
+                <td>+380원 (+3.7%, 고용노동부고시 제2026-60호)</td>
+              </tr>
+              <tr>
+                <td>월 환산액 (주 40시간·209h)</td>
+                <td class="num">2,156,880원</td>
+                <td class="num"><strong>2,236,300원</strong></td>
+                <td>+79,420원 (유급 주휴 8시간 포함)</td>
+              </tr>
+              <tr>
+                <td>국민연금 (노사 합산)</td>
+                <td class="num">9.5% (각 4.75%)</td>
+                <td class="num"><strong>10.0% (각 5.0%)</strong></td>
+                <td>+0.5%p 인상 (기준소득월액 41만~659만원)</td>
+              </tr>
+              <tr>
+                <td>건강보험 (노사 합산)</td>
+                <td class="num">7.19% (각 3.595%)</td>
+                <td class="num">7.19% (각 3.595%)</td>
+                <td>동결 (건정심 의결)</td>
+              </tr>
+              <tr>
+                <td>장기요양보험 (건강보험료 대비)</td>
+                <td class="num">13.14%</td>
+                <td class="num"><strong>13.90%</strong></td>
+                <td>소득 대비 0.9448% → 0.9994% (노사 각 절반)</td>
+              </tr>
+              <tr>
+                <td>고용보험 실업급여 (노사 합산)</td>
+                <td class="num">1.8% (각 0.9%)</td>
+                <td class="num">1.8% 현행 (안 2.0%)</td>
+                <td>정부 개편안(각 1.0%)은 상단 토글로 미리보기</td>
+              </tr>
+              <tr>
+                <td>산재보험 / 고용안정·직능개발</td>
+                <td class="num">업종·규모별</td>
+                <td class="num">업종·규모별</td>
+                <td>사업주 100% 전액 부담</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>자주 묻는 질문 (FAQ)</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>2027년 최저임금 시급과 월급은 얼마인가요?</summary>
+            <p>고용노동부고시 제2026-60호(2026.08.05 고시)에 따라 2027년 1월 1일부터 시급 10,700원이 적용됩니다. 주 40시간 근무 시 유급 주휴시간(주 8시간)을 합산한 월 209시간 기준 세전 월급은 2,236,300원이며, 2026년 대비 월 79,420원 인상됩니다.</p>
+          </details>
+          <details class="faq-item">
+            <summary>주휴수당은 어떻게 계산하나요?</summary>
+            <p>1주 소정근로시간이 15시간 이상이고 약속한 근무일을 모두 개근했을 때 지급합니다. 공식은 <strong>(주 소정근로시간 ÷ 40) × 8 × 시급</strong>입니다. 예를 들어 주 20시간·시급 10,700원 알바생은 매주 주휴수당 4시간분(42,800원)이 추가됩니다. 주 40시간을 넘어도 주휴시간은 최대 8시간까지만 인정됩니다.</p>
+          </details>
+          <details class="faq-item">
+            <summary>2027년에 사장님이 실제로 더 내는 4대보험료는 얼마인가요?</summary>
+            <p>국민연금 사업주 부담률이 4.75%에서 5.0%로 0.25%p 오르고, 장기요양보험이 건보료의 13.14%에서 13.90%로 오릅니다. 월 과세급여 220만원 기준 사업주 추가 부담은 국민연금 약 +5,500원, 장기요양 약 +600원으로 합계 약 6,100원 수준입니다(시급 인상분 별도).</p>
+          </details>
+          <details class="faq-item">
+            <summary>주 15시간 미만 알바는 주휴수당·4대보험을 안 내도 되나요?</summary>
+            <p>1주 평균 소정근로시간이 15시간 미만(월 60시간 미만)인 초단시간 근로자는 주휴수당·퇴직금·연차휴가 및 국민연금·건강보험 가입 대상에서 제외됩니다. 단, <strong>산재보험은 전 근로자 필수 가입</strong>이며 고용보험은 3개월 이상 계속 근무 시 가입해야 합니다.</p>
+          </details>
+          <details class="faq-item">
+            <summary>3.3% 원천징수로 신고하면 무조건 저렴하고 안전한가요?</summary>
+            <p>당장 사업주 보험료 부담이 없어 보이지만, 실제로 출퇴근 시간이 정해져 있고 업무 지시를 받는 일반 아르바이트에 3.3%를 적용하면 근로기준법상 근로자로 인정되어 향후 4대보험 소급 추징·가산금·퇴직금 분쟁 위험이 큽니다. 단순 인건비 비교 용도로만 참고하세요.</p>
+          </details>
+          <details class="faq-item">
+            <summary>수습기간 90% 감액은 모든 알바에게 적용할 수 있나요?</summary>
+            <p>아니요. <strong>1년 이상 근로계약</strong>을 체결하고, 단순노무업종(편의점·배달·일반 주방보조/서빙 중 해당 직종 등)이 아닐 때만 수습 시작일로부터 3개월 이내에 최저임금의 90%까지 감액할 수 있습니다. 단기 알바에는 적용할 수 없습니다.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>기준 안내 · 개인정보처리방침 · 면책 고지</h2>
+        <ul class="info-list">
+          <li><strong>개인정보처리방침:</strong> 본 페이지는 회원가입·로그인을 요구하지 않으며, 입력하신 시급·근무시간·직원 목록은 모두 사용자의 기기(브라우저 <code>localStorage</code>)에만 저장됩니다. 외부 서버로 전송하거나 제3자와 공유하지 않습니다.</li>
+          <li><strong>면책 고지:</strong> <span id="disclaimerText"></span></li>
+          <li><strong>데이터 기준일:</strong> <span id="rateUpdatedAt">2026-12-21</span> (고용노동부·보건복지부 공식 발표 반영)</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>studyroom.im/pay · 회원가입·설치 없는 무료 인건비 계산기</span>
+      <span class="muted">
+        <a href="/seller" class="footer-link">셀러 마진 계산기</a> ·
+        <a href="https://studyroom.im/" class="footer-link">Studyroom 홈</a> ·
+        데이터는 내 기기에만 저장됩니다
+      </span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/pay/app.js" defer></script>
+</body>
+</html>
