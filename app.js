@@ -22,6 +22,9 @@
         ltcOfHealthRate: 0.1314,
         eiWorkerRate: 0.009,
         eiEmployerRate: 0.009,
+        freelanceNatRate: 0.03,
+        freelanceLocRate: 0.003,
+        freelanceTaxRate: 0.033,
       },
       "2027": {
         label: "2027년",
@@ -39,6 +42,9 @@
         eiEmployerRate: 0.009,
         eiProposedWorkerRate: 0.01,
         eiProposedEmployerRate: 0.01,
+        freelanceNatRate: 0.02,
+        freelanceLocRate: 0.002,
+        freelanceTaxRate: 0.022,
       },
     },
     defaults: {
@@ -176,9 +182,11 @@
         incomeTax = approxIncomeTax(taxableMonthly);
       }
     } else if (input.contractType === "freelance33") {
-      const nat3 = floor10(grossPay * 0.03);
-      const loc03 = floor10(grossPay * 0.003);
-      freelanceTax = nat3 + loc03;
+      const natRate = yr.freelanceNatRate ?? (yearKey === "2027" ? 0.02 : 0.03);
+      const locRate = yr.freelanceLocRate ?? (yearKey === "2027" ? 0.002 : 0.003);
+      const nat = floor10(grossPay * natRate);
+      const loc = floor10(grossPay * locRate);
+      freelanceTax = nat + loc;
     }
 
     const totalWorkerDeduction =
@@ -224,6 +232,7 @@
       employerEiStab,
       employerIndustrial,
       freelanceTax,
+      freelanceTaxRate: yr.freelanceTaxRate ?? (yearKey === "2027" ? 0.022 : 0.033),
       incomeTax,
       totalWorkerDeduction,
       netPay,
@@ -334,7 +343,8 @@
       addMetricLine(container, "  └ 연금/건보/장기요양", won(res.employerPension + res.employerHealth + res.employerLtc));
       addMetricLine(container, "  └ 고용(실업+안정)/산재", won(res.employerEi + res.employerEiStab + res.employerIndustrial));
     } else if (contract === "freelance33") {
-      addMetricLine(container, "사업소득세·지방세 (3.3%)", "-" + won(res.freelanceTax), "neg");
+      const pct = ((res.freelanceTaxRate || 0.033) * 100).toFixed(1);
+      addMetricLine(container, `사업소득세·지방세 (${pct}%)`, "-" + won(res.freelanceTax), "neg");
       addMetricLine(container, "사업주 4대보험 부담", "0원 (프리랜서 기준)", "sub-head");
     } else {
       addMetricLine(container, "공제 합계", "0원");
@@ -402,7 +412,8 @@
       addMetricLine(dedList, "고용보험", won(res.workerEi));
       if (res.incomeTax > 0) addMetricLine(dedList, "간이 소득세·지방세", won(res.incomeTax));
     } else if (input.contractType === "freelance33") {
-      addMetricLine(dedList, "사업소득 원천징수 (3.3%)", won(res.freelanceTax));
+      const pct = ((res.freelanceTaxRate || 0.033) * 100).toFixed(1);
+      addMetricLine(dedList, `사업소득 원천징수 (${pct}%)`, won(res.freelanceTax));
     } else {
       addMetricLine(dedList, "공제 없음", "0원");
     }
@@ -461,7 +472,7 @@
     if (input.contractType === "freelance33") {
       warn.hidden = false;
       warn.textContent =
-        "안내: 출퇴근 시간이 정해지고 업무 지휘를 받는 일반 알바는 3.3% 적용 시 향후 4대보험 소급 부과·퇴직금 분쟁 위험이 있습니다. 단순 비용 비교용으로만 참고하세요.";
+        "안내: 2027년 1월 1일 지급분부터 일반 인적용역 사업소득 원천징수가 3.3% → 2.2%(소득세 2%+지방세 0.2%)로 인하됩니다(보험모집인·방문판매·음료품 계약배달·의료보건 제외). 다만 출퇴근·지휘를 받는 일반 알바에 적용하면 4대보험 소급 추징 위험이 있으며, 최종 5월 종합소득세 총액이 줄어드는 것은 아닙니다.";
     } else if (input.probation90) {
       warn.hidden = false;
       warn.textContent =
@@ -540,7 +551,7 @@
     let sum27 = 0;
     const typeLabelMap = {
       insurance4: "4대보험",
-      freelance33: "3.3%",
+      freelance33: "3.3→2.2%",
       none: "미공제",
     };
 

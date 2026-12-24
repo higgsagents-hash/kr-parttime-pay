@@ -29,6 +29,8 @@ class TestParttimePay(unittest.TestCase):
         self.assertAlmostEqual(y27["eiProposedWorkerRate"], 0.01)
         self.assertEqual(y27["pensionFloor"], 410000)
         self.assertEqual(y27["pensionCap"], 6590000)
+        self.assertAlmostEqual(y26["freelanceTaxRate"], 0.033)
+        self.assertAlmostEqual(y27["freelanceTaxRate"], 0.022)
 
     def test_html_seo_and_safety(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -139,18 +141,29 @@ const highPay = calcYear({
 }, '2027', rates);
 assert.strictEqual(highPay.workerPension, Math.floor(6590000 * 0.05 / 10) * 10);
 
-// 7) 3.3% 원천징수 & 퇴직금 적립
-const fl = calcYear({
+// 7) 인적용역 원천징수: 2026년 3.3% vs 2027년 2.2% 인하 (2027.1.1 지급분부터) & 퇴직금 적립
+const fl26 = calcYear({
+  hourlyWage: 10000, dailyHours: 5, daysPerWeek: 5, monthCalcMode: '4w',
+  mealAllowance: 0, contractType: 'freelance33', includeWeeklyHoliday: false,
+  probation90: false, includeEiProposal: false, includeIncomeTax: false,
+  includeSeverance: true, forceParttimeIns: false, eiStabRate: 0.0025, industrialRate: 0.007
+}, '2026', rates);
+assert.strictEqual(fl26.grossPay, 1000000);
+assert.strictEqual(fl26.freelanceTax, 33000);
+assert.strictEqual(fl26.netPay, 967000);
+assert.strictEqual(fl26.totalEmployerIns, 0);
+
+const fl27 = calcYear({
   hourlyWage: 10000, dailyHours: 5, daysPerWeek: 5, monthCalcMode: '4w',
   mealAllowance: 0, contractType: 'freelance33', includeWeeklyHoliday: false,
   probation90: false, includeEiProposal: false, includeIncomeTax: false,
   includeSeverance: true, forceParttimeIns: false, eiStabRate: 0.0025, industrialRate: 0.007
 }, '2027', rates);
-assert.strictEqual(fl.grossPay, 1000000);
-assert.strictEqual(fl.freelanceTax, 33000);
-assert.strictEqual(fl.netPay, 967000);
-assert.strictEqual(fl.totalEmployerIns, 0);
-assert.strictEqual(fl.severanceReserve, Math.round(1000000 / 12));
+assert.strictEqual(fl27.grossPay, 1000000);
+assert.strictEqual(fl27.freelanceTax, 22000);
+assert.strictEqual(fl27.netPay, 978000);
+assert.strictEqual(fl27.totalEmployerIns, 0);
+assert.strictEqual(fl27.severanceReserve, Math.round(1000000 / 12));
 
 console.log('ALL NODE ASSERTIONS PASSED');
 """
